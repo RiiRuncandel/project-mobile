@@ -1,9 +1,6 @@
 # MotoWash POS
-**MotoWash POS** adalah aplikasi Point of Sale (POS) dan manajemen operasional pencucian motor berbasis Mobile Apps yang dibangun menggunakan framework **Flutter**, terintegrasi dengan **REST API (APILearn)** serta pembayaran digital dinamis **QRIS Midtrans Gateway**.
+**MotoWash POS** adalah aplikasi Point of Sale (POS) dan manajemen operasional pencucian motor berbasis Mobile Apps yang dibangun menggunakan framework **Flutter**, terintegrasi dengan **REST API (APILearn)** serta pencatatan pembayaran **Tunai & QRIS / Transfer Non-Tunai**.
 
-<div align="center">
-  <img src="assets/image/banner_motowash.png" alt="MotoWash POS Banner">
-</div>
 
 ## 📌 Fitur Utama
 
@@ -18,7 +15,7 @@
 ### 🧾 Peran Kasir
 - [x] **Input Transaksi & Repeat Order Auto-Fill** (Pencarian otomatis data pelanggan lama berdasarkan No. Polisi atau No. HP)
 - [x] **Nomor Antrean Harian Otomatis** (Format `A-001` yang otomatis di-reset setiap pergantian hari)
-- [x] **Pembayaran Tunai & QRIS Dinamis** (Kalkulator kembalian tunai serta pembuatan kode QRIS otomatis melalui **Midtrans Sandbox API** dengan *polling* status pembayaran *real-time*)
+- [x] **Pembayaran Tunai & Non-Tunai** (Kalkulator kembalian uang tunai otomatis serta pencatatan pembayaran **QRIS / Transfer Non-Tunai** di meja kasir)
 - [x] **Manajemen Antrean & Riwayat Transaksi** (Update status pengerjaan `Menunggu` → `Proses` → `Selesai` / `Dibatalkan` dengan penguncian status permanen dan *audit trail* nama kasir)
 - [x] **Manajemen Sesi & Profil Independen** (Penyimpanan sesi login lokal dengan `SharedPreferences` dan foto profil terpisah untuk setiap akun)
 
@@ -29,7 +26,7 @@ Jika ingin menginstal langsung menggunakan file APK di perangkat Android, silaka
 
 - **Framework:** Flutter & Dart
 - **HTTP Client & API:** Dio (`X-API-KEY` Authentication & Relational `_expand`)
-- **Payment Gateway:** Midtrans Core API Sandbox (Dynamic QRIS)
+- **Metode Pembayaran:** Cash / Tunai & QRIS / Transfer Non-Tunai
 - **State Management:** Reactive `ValueNotifier` (`AppDataStore`)
 - **Local Storage:** `shared_preferences`
 - **Document Generator:** `pdf` & `printing`
@@ -39,4 +36,4 @@ Jika ingin menginstal langsung menggunakan file APK di perangkat Android, silaka
 Buka terminal / CMD pada folder tujuan, lalu jalankan perintah berikut:
 
 ```bash
-git clone [https://github.com/username-kamu/motowash_app.git](https://github.com/username-kamu/motowash_app.git)
+git clone [https://github.com/RiiRuncandel/project-mobile.git](https://github.com/RiiRuncandel/project-mobile.git)
