@@ -1256,18 +1256,35 @@ class _HalamanPembayaranPageState extends State<_HalamanPembayaranPage> {
                 Container(
                   padding: const EdgeInsets.all(18),
                   decoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.circular(16)),
-                  child: const Row(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(16),
+                    border: Border.all(color: const Color(0xFFE2E8F0)),
+                  ),
+                  child: Column(
                     children: [
-                      Icon(Icons.info_outline_rounded, color: _C.tealDark),
-                      SizedBox(width: 12),
-                      Expanded(
-                        child: Text(
-                          'Pastikan pelanggan telah melakukan pembayaran QRIS sesuai total tagihan sebelum menekan tombol konfirmasi.',
-                          style:
-                          TextStyle(fontSize: 12, color: Color(0xFF475569)),
+                      ClipRRect(
+                        borderRadius: BorderRadius.circular(12),
+                        child: Image.asset(
+                          'assets/image/qris.jpeg',
+                          width: 220,
+                          height: 290,
+                          fit: BoxFit.contain,
                         ),
+                      ),
+                      const SizedBox(height: 12),
+                      Text(
+                        'Nominal Transfer: ${formatRupiah(widget.totalHarga)}',
+                        style: const TextStyle(
+                          fontWeight: FontWeight.bold,
+                          fontSize: 14,
+                          color: Color(0xFF0F172A),
+                        ),
+                      ),
+                      const SizedBox(height: 6),
+                      const Text(
+                        'Tunjukkan QR ke pelanggan, lalu tekan Konfirmasi Pembayaran setelah dana masuk.',
+                        textAlign: TextAlign.center,
+                        style: TextStyle(fontSize: 11, color: Color(0xFF64748B)),
                       ),
                     ],
                   ),
