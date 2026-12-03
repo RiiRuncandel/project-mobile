@@ -62,6 +62,7 @@ class _OwnerLayananTabState extends State<OwnerLayananTab> {
         SnackBar(
           content: Text(existing != null ? 'Layanan berhasil diperbarui di APILearn' : 'Layanan baru ditambahkan ke APILearn'),
           backgroundColor: const Color(0xFF14B8A6),
+          duration: Duration(seconds: 1),
         ),
       );
     } catch (e) {
