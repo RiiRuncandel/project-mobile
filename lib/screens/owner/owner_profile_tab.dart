@@ -628,15 +628,26 @@ class _InformasiPribadiPage extends StatefulWidget {
 class _InformasiPribadiPageState extends State<_InformasiPribadiPage> {
   late final TextEditingController _namaCtrl;
   late final TextEditingController _emailCtrl;
-  final _hpCtrl = TextEditingController(text: '0812-3456-7890');
-  final _alamatCtrl = TextEditingController(text: 'Jl. Raya Dukuhturi, Tegal');
+  late final TextEditingController _hpCtrl;
+  late final TextEditingController _alamatCtrl;
   bool _isSaving = false;
 
   @override
   void initState() {
     super.initState();
-    _namaCtrl = TextEditingController(text: AppDataStore.currentUser?['nama_user']?.toString() ?? '');
-    _emailCtrl = TextEditingController(text: AppDataStore.currentUser?['email']?.toString() ?? '');
+    final user = AppDataStore.currentUser;
+    _namaCtrl = TextEditingController(text: user?['nama_user']?.toString() ?? '');
+    _emailCtrl = TextEditingController(text: user?['email']?.toString() ?? '');
+    _hpCtrl = TextEditingController(
+      text: (user?['no_hp']?.toString().isNotEmpty ?? false)
+          ? user!['no_hp'].toString()
+          : '0812-3456-7890',
+    );
+    _alamatCtrl = TextEditingController(
+      text: (user?['alamat']?.toString().isNotEmpty ?? false)
+          ? user!['alamat'].toString()
+          : 'Jl. Raya Dukuhturi, Tegal',
+    );
   }
 
   @override
@@ -649,28 +660,50 @@ class _InformasiPribadiPageState extends State<_InformasiPribadiPage> {
   }
 
   Future<void> _simpanProfil() async {
-    final userId = AppDataStore.currentUser?['id']?.toString();
+    final user = AppDataStore.currentUser;
+    final userId = user?['id']?.toString();
+    final namaBaru = _namaCtrl.text.trim();
+    final emailBaru = _emailCtrl.text.trim().toLowerCase();
+    final hpBaru = _hpCtrl.text.trim();
+    final alamatBaru = _alamatCtrl.text.trim();
+
     setState(() => _isSaving = true);
     try {
-      if (userId != null && AppDataStore.currentUser != null) {
+      // 1. Kirim ke APILearn jika user memiliki ID database
+      if (userId != null && userId.isNotEmpty) {
         await ApiService.patchUser(userId, {
-          'nama_user': _namaCtrl.text.trim(),
-          'email': _emailCtrl.text.trim().toLowerCase(),
+          'nama_user': namaBaru,
+          'email': emailBaru,
+          'no_hp': hpBaru,
+          'alamat': alamatBaru,
         });
-        AppDataStore.currentUser!['nama_user'] = _namaCtrl.text.trim();
-        AppDataStore.currentUser!['email'] = _emailCtrl.text.trim().toLowerCase();
-        await AppDataStore.saveUserSession(AppDataStore.currentUser!);
       }
+
+      // 2. Perbarui memori & SharedPreferences agar tetap tersimpan saat dibuka ulang
+      if (user != null) {
+        user['nama_user'] = namaBaru;
+        user['email'] = emailBaru;
+        user['no_hp'] = hpBaru;
+        user['alamat'] = alamatBaru;
+        await AppDataStore.saveUserSession(user);
+      }
+
       if (!mounted) return;
       Navigator.pop(context);
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Perubahan profil disimpan ke APILearn'), backgroundColor: Color(0xFF14B8A6)),
+        const SnackBar(
+          content: Text('Perubahan profil berhasil disimpan!'),
+          backgroundColor: Color(0xFF14B8A6),
+        ),
       );
     } catch (e) {
       if (!mounted) return;
       setState(() => _isSaving = false);
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Gagal menyimpan profil: $e'), backgroundColor: Colors.redAccent),
+        SnackBar(
+          content: Text('Gagal menyimpan profil: $e'),
+          backgroundColor: Colors.redAccent,
+        ),
       );
     }
   }
@@ -697,8 +730,14 @@ class _InformasiPribadiPageState extends State<_InformasiPribadiPage> {
               height: 48,
               child: ElevatedButton(
                 onPressed: _isSaving ? null : _simpanProfil,
-                style: ElevatedButton.styleFrom(backgroundColor: const Color(0xFF14B8A6), foregroundColor: Colors.white),
-                child: Text(_isSaving ? 'Menyimpan...' : 'Simpan Perubahan', style: const TextStyle(fontWeight: FontWeight.bold)),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: const Color(0xFF14B8A6),
+                  foregroundColor: Colors.white,
+                ),
+                child: Text(
+                  _isSaving ? 'Menyimpan...' : 'Simpan Perubahan',
+                  style: const TextStyle(fontWeight: FontWeight.bold),
+                ),
               ),
             ),
           ],
@@ -720,7 +759,10 @@ class _InformasiPribadiPageState extends State<_InformasiPribadiPage> {
             decoration: InputDecoration(
               filled: true,
               fillColor: Colors.white,
-              border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide.none),
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(12),
+                borderSide: BorderSide.none,
+              ),
             ),
           ),
         ],
@@ -728,7 +770,6 @@ class _InformasiPribadiPageState extends State<_InformasiPribadiPage> {
     );
   }
 }
-
 class _UbahPasswordPage extends StatefulWidget {
   const _UbahPasswordPage();
 
