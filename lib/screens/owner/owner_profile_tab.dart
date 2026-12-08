@@ -646,7 +646,7 @@ class _InformasiPribadiPageState extends State<_InformasiPribadiPage> {
     _alamatCtrl = TextEditingController(
       text: (user?['alamat']?.toString().isNotEmpty ?? false)
           ? user!['alamat'].toString()
-          : 'Jl. Raya Dukuhturi, Tegal',
+          : 'Dewi Sartika',
     );
   }
 
