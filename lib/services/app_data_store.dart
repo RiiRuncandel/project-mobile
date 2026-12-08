@@ -12,7 +12,7 @@ typedef KasirAccountItem = Map<String, dynamic>;
 class AppDataStore {
   static const String _sessionKey = 'motowash_user_session';
 
-  // Foto Profil terpisah per Role & per Akun User
+
   static final ValueNotifier<Uint8List?> ownerPhoto = ValueNotifier<Uint8List?>(null);
   static final ValueNotifier<Uint8List?> kasirPhoto = ValueNotifier<Uint8List?>(null);
 
@@ -29,7 +29,7 @@ class AppDataStore {
     return 'motowash_photo_$identifier';
   }
 
-  /// Simpan foto profil milik akun yang sedang login (Owner maupun masing-masing Kasir)
+  /// Simpan foto profil
   static Future<void> saveCurrentUserPhoto(Uint8List bytes) async {
     final user = currentUser;
     if (user == null) return;
@@ -45,7 +45,7 @@ class AppDataStore {
     await prefs.setString(_photoKeyForUser(user), base64Encode(bytes));
   }
 
-  /// Muat foto profil milik akun yang sedang login dari penyimpanan lokal
+  /// Muat foto profil
   static Future<void> restoreCurrentUserPhoto() async {
     final user = currentUser;
     if (user == null) {
@@ -100,7 +100,7 @@ class AppDataStore {
     await restoreCurrentUserPhoto();
   }
 
-  /// Pulihkan sesi user saat aplikasi dibuka kembali
+  /// Pulihkan sesi user
   static Future<JsonMap?> restoreUserSession() async {
     final prefs = await SharedPreferences.getInstance();
     final raw = prefs.getString(_sessionKey);
@@ -120,7 +120,7 @@ class AppDataStore {
     }
   }
 
-  /// Hapus sesi aktif saat Logout (foto profil masing-masing akun tetap tersimpan di prefs)
+  /// hapus sesi
   static Future<void> clearUserSession() async {
     currentUser = null;
     ownerPhoto.value = null;
@@ -195,24 +195,21 @@ class AppDataStore {
     }
   }
 
-  // Master Layanan (Kosong di awal, diisi penuh dari database / API)
+
   static final ValueNotifier<List<ServiceModel>> services =
   ValueNotifier<List<ServiceModel>>([]);
 
-  // Daftar Transaksi (Kosong di awal, diisi penuh dari database / API)
+
   static final ValueNotifier<List<TransactionModel>> transactions =
   ValueNotifier<List<TransactionModel>>([]);
 
-  // Daftar Pengeluaran Operasional Harian (Owner)
+  //
   static final ValueNotifier<List<ExpenseItem>> expenses =
   ValueNotifier<List<ExpenseItem>>([]);
 
-  // Daftar Akun Kasir (Owner)
+  //
   static final ValueNotifier<List<KasirAccountItem>> kasirAccounts =
-  ValueNotifier<List<KasirAccountItem>>([
-    {'nama': 'Salsabila Putri', 'email': 'kasir@motowash.com', 'shift': 'Shift Pagi', 'aktif': true},
-    {'nama': 'Rizky Pratama', 'email': 'rizky@motowash.com', 'shift': 'Shift Siang', 'aktif': true},
-  ]);
+  ValueNotifier<List<KasirAccountItem>>([]);
 
   static void ubahStatusTransaksi(int index, String statusBaru, {String alasanBatal = ''}) {
     final current = List<TransactionModel>.from(transactions.value);
